@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://o26rp2o8bp8d" path="res://images/free-to-use-nine-patch-rect-textures-v0-jlv0yj89wj1a1.webp" id="1_utqqg"]
 [ext_resource type="Script" uid="uid://dx56bv71jcaud" path="res://message/chat_message.gd" id="2_utqqg"]
 [ext_resource type="Script" uid="uid://bw416ylovqq0k" path="res://message/twitch_user.gd" id="3_h5q8x"]
-[ext_resource type="FontFile" uid="uid://cwchcjpe6byyy" path="res://fonts/MorrisRomanBlack.otf" id="5_nhlew"]
+[ext_resource type="FontFile" uid="uid://cmt4agjbf7xl3" path="res://fonts/trajan-pro/TrajanPro-Bold.otf" id="4_bfwoq"]
 [ext_resource type="Script" uid="uid://dtgc1ppuld246" path="res://message/badges.gd" id="6_etquo"]
 [ext_resource type="Texture2D" uid="uid://de6s31s13mr1b" path="res://images/youtube icon.png" id="7_8j8jm"]
 [ext_resource type="FontFile" uid="uid://dtup6tim3sybb" path="res://fonts/highway_gothic/HWYGOTH.TTF" id="8_jv8oe"]
@@ -11,15 +11,15 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jiy4p"]
 content_margin_left = 18.0
-content_margin_top = 5.0
+content_margin_top = 18.0
 content_margin_right = 15.0
-content_margin_bottom = 8.0
+content_margin_bottom = 15.0
 texture = ExtResource("1_utqqg")
-texture_margin_left = 20.0
-texture_margin_top = 23.0
-texture_margin_right = 18.0
-texture_margin_bottom = 20.0
-region_rect = Rect2(4, 268, 128, 128)
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 33.0
+texture_margin_bottom = 34.0
+region_rect = Rect2(4, 665, 128, 128)
 
 [sub_resource type="Theme" id="Theme_sa3iq"]
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_jiy4p")
@@ -57,7 +57,7 @@ size_flags_horizontal = 3
 mouse_filter = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
-theme_override_fonts/normal_font = ExtResource("5_nhlew")
+theme_override_fonts/normal_font = ExtResource("4_bfwoq")
 theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
 text = "UserName"
@@ -91,6 +91,6 @@ theme_override_colors/default_color = Color(0.1764706, 0.12941177, 0.050980393, 
 theme_override_fonts/normal_font = ExtResource("8_jv8oe")
 theme_override_font_sizes/normal_font_size = 21
 bbcode_enabled = true
-text = " "
+text = " alskfjaldf alkdfjaldf;asdfa"
 fit_content = true
 script = ExtResource("9_30uw7")
