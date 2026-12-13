@@ -4,7 +4,12 @@ extends RichTextLabel
 
 func set_message(data: Dictionary, source: String) -> void:
 	clear()
-	var message_text: String = data["text"] if source == "Twitch" else data["message"]
+	var message_text := "" 
+	match source :
+		"Twitch" : message_text = data["text"]
+		"streak" : 
+			message_text = "[wavy][b]%s[/b][/wavy] reached a [b]%s stream streak![/b] %s\n\t[i]%s[/i]" % [data["user"]["name"], data["streakCount"], ["Whoohoo!", "Wow. WHAT?", "Ermahgerd! A sterm stirk!", "That's a lot! Or a little. [font_size=6](This message is randomly generated.)[/font_size]", "Thanks for sticking around! :D", "I appreciate you!", "Wowza.", "I exude human gratitude for their presence.", "How embarrassing for them.", "[img=100]res://images/really like me.gif[/img]", "Holy shit. THANK YOU!", "I don't even know what to do with this information.", "Human gratitude incoming.", "Let's fucking GO!", "It's almost like they like it here."].pick_random(),data["text"]]
+		_ : message_text = data["message"]
 
 	# emote name -> image url
 	var lookup := {}

@@ -59,7 +59,7 @@ func _subscribe_to_chat() -> void:
 		"request": "Subscribe",
 		"id": "chat-overlay-subscribe",
 		"events": {
-			"Twitch": ["ChatMessage"],
+			"Twitch": ["ChatMessage", "WatchStreak"],
 			"YouTube": ["Message"]
 		}
 	}
@@ -101,3 +101,5 @@ func _handle_event(data: Dictionary) -> void:
 		# might be they can be handled together...
 		"ChatMessage", "Message" :
 			chat_box.create_chat_message(data.get("data", {}), event_source)
+		"WatchStreak" :
+			chat_box.create_chat_message(data.get("data", {}), "streak")

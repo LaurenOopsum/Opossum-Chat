@@ -104,7 +104,10 @@ func return_to_chatbox() :
 
 
 func create_thyself(data: Dictionary, source:String) :
-	if source == "YouTube" : 
+	if source == "streak" :
+		%User.set_script(load("res://message/no_user.gd"))
+		self_modulate = Color("e5d9b4")
+	elif source == "YouTube" : 
 		%User.set_script(load("res://message/youtube_user.gd"))
 		self_modulate = Color("ffffe3")
 	%User.set_user(data.get("user",{}))

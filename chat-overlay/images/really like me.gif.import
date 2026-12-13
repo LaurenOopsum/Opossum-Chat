@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://kold56xu2ywr"
+path="res://.godot/imported/really like me.gif-8c5cd999b8620cd57b1c5830a96f12d1.tres"
+
+[deps]
+
+source_file="res://images/really like me.gif"
+dest_files=["res://.godot/imported/really like me.gif-8c5cd999b8620cd57b1c5830a96f12d1.tres"]
+
+[params]
+
+frames_per_second=30
