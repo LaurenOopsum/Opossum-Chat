@@ -1,6 +1,16 @@
 ## Holds and displays ChatMessages
 extends VBoxContainer
 
+const ALIEN_ISOLATION := "res://message/alien_chat_message.tscn"
+const SKYRIM := "res://message/skyrim_chat_message.tscn"
+const SILVER_PALACE := "res://message/silver_palace_chat_message.tscn"
+const VALKYRIA_CHRONICLES := "res://message/valkyria_chronicles_chat_message.tscn"
+
+var current_game := "" :
+	set(game_name) : set_message_box(game_name)
+
+var message_box_path := ""
+
 var message_visible_seconds := 60.0
 var packed_message_scene : PackedScene
 
@@ -11,9 +21,16 @@ func _ready() -> void:
 
 func create_chat_message(message_data : Dictionary, event_source : String) :
 	## TwitchMessage currently set as default script for the PackedScene
-	var message_scene : ChatMessage = load("res://message/chat_message.tscn").instantiate()
+	var message_scene : ChatMessage = load(message_box_path).instantiate()
 	message_scene.create_thyself(message_data, event_source)
 	add_child(message_scene)
+
+
+func set_message_box(game_name) :
+	match game_name :
+			"alien isolation" : message_box_path = ALIEN_ISOLATION
+			"skyrim" : message_box_path = SKYRIM
+			"silver palace" : message_box_path = SILVER_PALACE
 
 
 func _exit_tree() -> void:

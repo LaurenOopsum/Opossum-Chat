@@ -38,6 +38,7 @@ func _process(_delta: float) -> void:
 				was_connected = true
 				print("Connected to Streamer.bot WebSocket server.")
 				_subscribe_to_chat()
+				set_initial_game()
 
 			while socket.get_available_packet_count() > 0:
 				var packet := socket.get_packet()
@@ -60,7 +61,8 @@ func _subscribe_to_chat() -> void:
 		"id": "chat-overlay-subscribe",
 		"events": {
 			"Twitch": ["ChatMessage", "WatchStreak"],
-			"YouTube": ["Message"]
+			"YouTube": ["Message"],
+			"General" : ["Custom"]
 		}
 	}
 
@@ -97,9 +99,23 @@ func _handle_event(data: Dictionary) -> void:
 	log_file.close()
 	## End debugging
 
+	print(chat_box)
 	match event_type :
-		# might be they can be handled together...
 		"ChatMessage", "Message" :
 			chat_box.create_chat_message(data.get("data", {}), event_source)
 		"WatchStreak" :
 			chat_box.create_chat_message(data.get("data", {}), "streak")
+		"Custom" : chat_box.current_game = data["data"]["new_game"]
+
+
+func set_initial_game():
+	var request = {
+		"request": "DoAction",
+		"action": {
+			"name": "Update Chat Overlay"
+		},
+		"args": {},
+		"id": "godot-001"
+		}
+
+	socket.send_text(JSON.stringify(request))

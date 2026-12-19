@@ -30,6 +30,7 @@ vertical_scroll_mode = 3
 script = ExtResource("2_ee4bf")
 
 [node name="ChatBox" type="VBoxContainer" parent="ScrollContainer" unique_id=244703955]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 10

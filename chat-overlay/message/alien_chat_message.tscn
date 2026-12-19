@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://c4mhif7aj6wf4"]
+
+[ext_resource type="Texture2D" uid="uid://5uw6bucy4i32" path="res://message_backgrounds/green_crt.png" id="1_btywf"]
+[ext_resource type="Shader" uid="uid://bemwejgwwlhxk" path="res://vhs.gdshader" id="1_rhhoh"]
+[ext_resource type="FontFile" uid="uid://cljpko37vdrx" path="res://fonts/sevastopol_interface/Sevastopol-Interface.ttf" id="2_btywf"]
+[ext_resource type="Script" uid="uid://dx56bv71jcaud" path="res://message/chat_message.gd" id="3_l84pt"]
+[ext_resource type="Script" uid="uid://bw416ylovqq0k" path="res://message/twitch_user.gd" id="4_pfs3r"]
+[ext_resource type="Script" uid="uid://dtgc1ppuld246" path="res://message/badges.gd" id="6_fxhx4"]
+[ext_resource type="Texture2D" uid="uid://de6s31s13mr1b" path="res://images/youtube icon.png" id="7_ukjf2"]
+[ext_resource type="Script" uid="uid://c8lkwn02ms4f1" path="res://message/message_text.gd" id="8_m7vxe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_duniy"]
+shader = ExtResource("1_rhhoh")
+shader_parameter/scanline_count = 60.0
+shader_parameter/scanline_intensity = 0.0999999977648
+shader_parameter/luminance_blur = 0.0
+shader_parameter/chroma_bleed = 0.0
+shader_parameter/chroma_shift = 0.0
+shader_parameter/tracking_height = 0.0
+shader_parameter/tracking_distortion = 0.0
+shader_parameter/tracking_noise = 0.0
+shader_parameter/wobble_intensity = 0.0050000002375
+shader_parameter/wobble_frequency = 2.9000000432134803
+shader_parameter/tape_noise_intensity = 0.0
+shader_parameter/tape_noise_color = 0.0
+shader_parameter/chroma_streak_frequency = 0.0
+shader_parameter/chroma_streak_intensity = 0.0
+shader_parameter/chroma_streak_height = 0.0
+shader_parameter/dropout_frequency = 0.0
+shader_parameter/dropout_intensity = 0.0
+shader_parameter/dropout_height = 0.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xtuga"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("1_btywf")
+texture_margin_left = 4.0
+texture_margin_top = 29.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 8, 50, 42)
+
+[sub_resource type="Theme" id="Theme_uspjy"]
+default_font = ExtResource("2_btywf")
+default_font_size = 28
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_xtuga")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sa3iq"]
+color = Color(0.9607843, 0.9607843, 0.9607843, 0.73333335)
+
+[node name="ChatMessage" type="PanelContainer" unique_id=508002320]
+material = SubResource("ShaderMaterial_duniy")
+custom_minimum_size = Vector2(420, 38)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -19.0
+offset_right = 195.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+focus_mode = 1
+theme = SubResource("Theme_uspjy")
+script = ExtResource("3_l84pt")
+
+[node name="Elements" type="VBoxContainer" parent="." unique_id=504447305]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="User" type="HBoxContainer" parent="Elements" unique_id=1537405212]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("4_pfs3r")
+
+[node name="UserName" type="RichTextLabel" parent="Elements/User" unique_id=140228700]
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.015686275, 0.06666667, 0.02745098, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "UserName"
+fit_content = true
+autowrap_mode = 0
+shortcut_keys_enabled = false
+vertical_alignment = 1
+meta_underlined = false
+hint_underlined = false
+
+[node name="Badges" type="RichTextLabel" parent="Elements/User" unique_id=1463514185]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+meta_underlined = false
+hint_underlined = false
+script = ExtResource("6_fxhx4")
+
+[node name="YouTube" type="TextureRect" parent="Elements/User" unique_id=1548542658]
+visible = false
+layout_mode = 2
+texture = ExtResource("7_ukjf2")
+
+[node name="HSeparator" type="HSeparator" parent="Elements" unique_id=638842543]
+visible = false
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_sa3iq")
+
+[node name="Message" type="RichTextLabel" parent="Elements" unique_id=1511643001]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = " "
+fit_content = true
+script = ExtResource("8_m7vxe")
