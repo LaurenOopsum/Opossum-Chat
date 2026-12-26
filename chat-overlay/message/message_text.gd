@@ -16,7 +16,8 @@ func set_message(data: Dictionary, source: String) -> void:
 	if source == "streak" :
 		var format :=  [
 			data["user"]["name"], 
-			data["streakCount"], [
+			int(data["streak_count"]), 
+			[
 				"Whoohoo!", 
 				"Wow. WHAT?", 
 				"Ermahgerd! A sterm stirk!", 
@@ -34,7 +35,7 @@ func set_message(data: Dictionary, source: String) -> void:
 				"It's almost like they like it here."
 			].pick_random()
 		]
-		text = "[wavy][b]%s[/b][/wavy] reached a [b]%s stream streak![/b] %s\n\t[i]" % format
+		text = "[wave]%s[/wave] reached a [b]%s stream streak![/b] %s\n\t[i]" % format
 	for i in words.size():
 		var tex: Texture2D = null
 		if lookup.has(words[i]):
