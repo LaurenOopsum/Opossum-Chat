@@ -1,29 +1,28 @@
 [gd_scene format=3 uid="uid://droag05o28fdm"]
 
-[ext_resource type="Texture2D" uid="uid://cbjouhf0fayq4" path="res://message_backgrounds/skyrim.png" id="1_xxpep"]
-[ext_resource type="FontFile" uid="uid://c6qgapehr2sa4" path="res://fonts/futura-condensed/Futura Condensed/Futura Condensed.ttf" id="2_c05x4"]
+[ext_resource type="Texture2D" uid="uid://c7x1vou67ebm1" path="res://message_backgrounds/valkyria_chronicles.png" id="1_xxpep"]
+[ext_resource type="FontFile" uid="uid://d0maxno427pb" path="res://fonts/Arsenal/Arsenal-Regular.ttf" id="2_xxpep"]
 [ext_resource type="Script" uid="uid://dx56bv71jcaud" path="res://message/chat_message.gd" id="3_m2gf7"]
 [ext_resource type="Script" uid="uid://bw416ylovqq0k" path="res://message/twitch_user.gd" id="4_jhpfg"]
-[ext_resource type="FontFile" uid="uid://dg24bvm1qmhxj" path="res://fonts/futura-condensed-bold/Futura Condensed Bold/Futura Condensed Bold.otf" id="5_lbrf2"]
+[ext_resource type="FontFile" uid="uid://cl66n45yvbm87" path="res://fonts/Arsenal/Arsenal-Bold.ttf" id="5_c05x4"]
 [ext_resource type="Script" uid="uid://dtgc1ppuld246" path="res://message/badges.gd" id="6_ytvpe"]
 [ext_resource type="Texture2D" uid="uid://de6s31s13mr1b" path="res://images/youtube icon.png" id="7_kvvck"]
 [ext_resource type="Script" uid="uid://c8lkwn02ms4f1" path="res://message/message_text.gd" id="8_yiinh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jiy4p"]
-content_margin_left = 25.0
-content_margin_top = 18.0
-content_margin_right = 26.0
-content_margin_bottom = 20.0
+content_margin_left = 15.0
+content_margin_top = 6.0
+content_margin_right = 15.0
+content_margin_bottom = 8.0
 texture = ExtResource("1_xxpep")
-texture_margin_left = 37.0
-texture_margin_top = 33.0
-texture_margin_right = 37.0
-texture_margin_bottom = 33.0
-region_rect = Rect2(1, 1, 66, 62)
-modulate_color = Color(1, 1, 1, 0.7294118)
+texture_margin_left = 13.0
+texture_margin_top = 40.0
+texture_margin_right = 13.0
+texture_margin_bottom = 7.0
+axis_stretch_vertical = 2
 
 [sub_resource type="Theme" id="Theme_sa3iq"]
-default_font = ExtResource("2_c05x4")
+default_font = ExtResource("2_xxpep")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_jiy4p")
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_sa3iq"]
@@ -49,7 +48,7 @@ script = ExtResource("3_m2gf7")
 
 [node name="Elements" type="VBoxContainer" parent="." unique_id=504447305]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 6
 
 [node name="User" type="HBoxContainer" parent="Elements" unique_id=1537405212]
 unique_name_in_owner = true
@@ -61,7 +60,10 @@ clip_contents = false
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
-theme_override_fonts/normal_font = ExtResource("5_lbrf2")
+theme_override_colors/default_color = Color(0.32941177, 0.28627452, 0.21568628, 1)
+theme_override_colors/font_outline_color = Color(0.99215686, 0.99607843, 0.99215686, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("5_c05x4")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "UserName"
@@ -98,6 +100,7 @@ unique_name_in_owner = true
 clip_contents = false
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.34509805, 0.3019608, 0.23137255, 1)
 theme_override_font_sizes/normal_font_size = 21
 bbcode_enabled = true
 text = " "
